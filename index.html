@@ -818,7 +818,7 @@ html body .pv-mob .hfe-flyout-close svg{width:22px;height:22px}
   function spawn(p,anywhere){
     p.x=Math.random()*W; p.y=anywhere?Math.random()*H:H+10;
     p.z=Math.random(); // depth: far dust is smaller, dimmer, slower
-    p.r=.8+p.z*2.6; p.a=.28+p.z*.62; p.vx=0; p.vy=0;
+    p.r=.3+p.z*1.0; p.a=.34+p.z*.6; p.vx=0; p.vy=0;
     p.dx=(Math.random()-.5)*.12; p.dy=-(.05+Math.random()*.22)*(.4+p.z);
     p.ph=Math.random()*6.283; p.tw=.6+Math.random()*1.6; return p;
   }
@@ -833,7 +833,7 @@ html body .pv-mob .hfe-flyout-close svg{width:22px;height:22px}
       if(d<300){var f=(1-d/300); f=f*f*9*(.5+p.z); p.vx+=dx/d*f; p.vy+=dy/d*f-.6*f*.3;}}
     // a few fresh sparks at the click point
     for(var k=0;k<14;k++){var q=P[(Math.random()*P.length)|0],a=Math.random()*6.283,sp=2+Math.random()*5;
-      q.x=x; q.y=y; q.vx=Math.cos(a)*sp; q.vy=Math.sin(a)*sp; q.z=.5+Math.random()*.5; q.r=.8+q.z*2; q.a=.5+q.z*.4;}
+      q.x=x; q.y=y; q.vx=Math.cos(a)*sp; q.vy=Math.sin(a)*sp; q.z=.5+Math.random()*.5; q.r=.35+q.z*.85; q.a=.5+q.z*.4;}
   }
   function step(t){
     if(!running) return; requestAnimationFrame(step);
